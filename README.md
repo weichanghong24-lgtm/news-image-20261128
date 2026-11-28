@@ -31,8 +31,8 @@ assets — using Python, Pillow and the system DejaVu fonts.
 
 - `entry.png` — the submitted image, 1024×1024 PNG, under 1 MiB.
 - `build_image.py` — renders `entry.png` in the current directory.
-- `main.py` — the same renderer; writes to
-  `$MAKEFUN_OUTPUT_DIR/entry.png`.
+- `main.py` — the entrypoint the grader runs; copies `entry.png` to
+  `$MAKEFUN_OUTPUT_DIR/entry.png` using only the standard library.
 - `README.md` — this file.
 - `BUILD_LOG.md` — layout notes, fixes made after renders, verification.
 - `LICENSE` — MIT license.
@@ -44,12 +44,13 @@ assets — using Python, Pillow and the system DejaVu fonts.
 python3 build_image.py
 ```
 
-Or, the way make.fun runs it:
+Or, the way make.fun runs it (copies the committed image):
 
 ```sh
 MAKEFUN_OUTPUT_DIR=/output python3 main.py
 ```
 
-No network access and no extra packages are needed — Python 3 with
-Pillow and the DejaVu fonts are enough. Rendering is deterministic:
-running it twice produces byte-identical output.
+No network access and no extra packages are needed to run the entry:
+`main.py` uses only the Python standard library. Rendering the image
+with `build_image.py` needs Python 3 with Pillow and the DejaVu fonts.
+The copy is deterministic: every run writes byte-identical output.

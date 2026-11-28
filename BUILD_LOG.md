@@ -55,3 +55,18 @@ Stories used (all facts as supplied for 28 Nov 2026):
   `9JyNJ9EJWQokXcAz8datkBvJnrgqy5AZy3NS7v7xXx7M`.
 - `main.py` is self-contained: it duplicates the renderer and does not
   import `build_image`.
+
+## Fix after first submission (run_completes failed)
+
+- First submission (2026-11-28 21:45 UTC) was accepted but its checks
+  rejected it: run_completes failed, the grader's run of main.py exited
+  with code 1. Local runs of the same command passed, so the failure is
+  specific to the grader's minimal Python image: the old main.py rendered
+  the image itself with Pillow and DejaVu fonts, which that image does
+  not provide (the 22–26 November entries' main.py used only the standard
+  library and passed).
+- Fix: main.py rewritten from scratch as a standard-library-only program
+  that copies the committed entry.png to $MAKEFUN_OUTPUT_DIR/entry.png
+  (the brief's "simplest program copies an image the repository holds").
+  build_image.py (the Pillow renderer) is unchanged and still generates
+  entry.png locally. README updated to match.
